@@ -1,0 +1,215 @@
+{
+  "name": "reminder-plugin",
+  "displayName": "定时提醒",
+  "description": "一个功能丰富的定时提醒插件，支持多种定时规则和农历",
+  "version": "0.0.4",
+  "author": {
+    "name": "Gin",
+    "email": "392286507@qq.com"
+  },
+  "publisher": "Gin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/puras/reminder-plugin"
+  },
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "reminder",
+    "定时提醒",
+    "提醒",
+    "农历",
+    "timer"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "reminder-sidebar",
+          "title": "定时提醒",
+          "icon": "resources/bell.svg"
+        }
+      ]
+    },
+    "views": {
+      "reminder-sidebar": [
+        {
+          "id": "reminderList",
+          "name": "提醒列表",
+          "icon": "resources/bell.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "reminderList",
+        "contents": "暂无提醒\n[添加提醒](command:reminder.addReminder)\n[打开设置页面](command:reminder.openSettings)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "reminder.openSettings",
+        "title": "打开提醒设置",
+        "category": "提醒",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "reminder.addReminder",
+        "title": "添加新提醒",
+        "category": "提醒",
+        "icon": "$(add)"
+      },
+      {
+        "command": "reminder.listReminders",
+        "title": "查看所有提醒",
+        "category": "提醒"
+      },
+      {
+        "command": "reminder.refreshList",
+        "title": "刷新列表",
+        "category": "提醒",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "reminder.toggleReminder",
+        "title": "启用/禁用提醒",
+        "category": "提醒",
+        "icon": "$(bell-slash)"
+      },
+      {
+        "command": "reminder.deleteReminder",
+        "title": "删除提醒",
+        "category": "提醒",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "reminder.editReminder",
+        "title": "编辑提醒",
+        "category": "提醒",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "reminder.clearAllPending",
+        "title": "一键消除所有待确认提醒",
+        "category": "提醒",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "reminder.confirmPending",
+        "title": "确认提醒",
+        "category": "提醒",
+        "icon": "$(check)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "reminder.addReminder",
+          "when": "view == reminderList",
+          "group": "navigation"
+        },
+        {
+          "command": "reminder.openSettings",
+          "when": "view == reminderList",
+          "group": "navigation"
+        },
+        {
+          "command": "reminder.refreshList",
+          "when": "view == reminderList",
+          "group": "navigation"
+        },
+        {
+          "command": "reminder.clearAllPending",
+          "when": "view == reminderList",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "reminder.toggleReminder",
+          "when": "view == reminderList && viewItem == reminderItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "reminder.editReminder",
+          "when": "view == reminderList && viewItem == reminderItem",
+          "group": "inline@2"
+        },
+        {
+          "command": "reminder.deleteReminder",
+          "when": "view == reminderList && viewItem == reminderItem",
+          "group": "inline@3"
+        },
+        {
+          "command": "reminder.toggleReminder",
+          "when": "view == reminderList && viewItem == reminderItem",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "reminder.editReminder",
+          "when": "view == reminderList && viewItem == reminderItem",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "reminder.deleteReminder",
+          "when": "view == reminderList && viewItem == reminderItem",
+          "group": "2_delete@1"
+        },
+        {
+          "command": "reminder.confirmPending",
+          "when": "view == reminderList && viewItem == pendingItem",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "定时提醒",
+      "properties": {
+        "reminder.reminders": {
+          "type": "array",
+          "default": [],
+          "description": "提醒列表"
+        },
+        "reminder.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否启用提醒功能"
+        },
+        "reminder.notificationTimeout": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 300,
+          "description": "提醒通知显示时间（秒），超时未确认将转为角标提示"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "lunar-javascript": "^1.6.12"
+  }
+}
